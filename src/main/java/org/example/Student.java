@@ -1,38 +1,28 @@
 package org.example;
+public final class Student extends Human implements Istudy {
 
-public class Student extends Human {
-
-    private String university;
-    private float gpa;
+    public final String university;
+    public double gpa;
 
     public Student(int age, String name, boolean isFemale,
-                   String university, float gpa) {
+                   String university, double gpa) {
         super(age, name, isFemale);
         this.university = university;
         this.gpa = gpa;
     }
-
     @Override
-    public String getInfo() {
-        return super.getInfo() + ", University: " + university + ", GPA: " + gpa;
+    public void study() {
+        System.out.println(name + " is studying");
     }
     @Override
-    public void introduce(){
-        System.out.println("Hello, my name is "+ getName() + ", I am a student.");
-    }
     public String getUniversity() {
         return university;
     }
-
-    public void setUniversity(String university) {
-        this.university = university;
+    public final void showGpa() {
+        System.out.println("GPA: " + gpa);
     }
-
-    public float getGpa() {
-        return gpa;
-    }
-
-    public void setGpa(float gpa) {
-        this.gpa = gpa;
+    @Override
+    public String getInfo() {
+        return "Name: "+ name +" ,Age: " + age + ", University: " + university + ", GPA: " + gpa;
     }
 }

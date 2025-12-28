@@ -1,6 +1,5 @@
 package org.example;
-
-public class Employee extends Human {
+public class Employee extends Human implements Iwork, Istudy {
     private String position;
     private float salary;
 
@@ -12,23 +11,23 @@ public class Employee extends Human {
         this.salary= salary;
     }
     @Override
-    public String getInfo() {
-        return super.getInfo() + ", Position: " + position + ", Salary: " + salary;
+    public void work(){
+        System.out.println("Employee is working.");
     }
     @Override
-    public void introduce(){
-        System.out.println("Hello, my name is " + getName() + ", I am an employee.");
-    }
-    public String getPosition() {
-        return position;
-    }
-    public void setPosition(String position) {
-        this.position = position;
-    }
-    public float getSalary() {
+    public double getSalary(){
         return salary;
     }
-    public void setSalary( float salary) {
-        this.salary= salary;
+    @Override
+    public void study(){
+        System.out.println("Employee studies new skills");
+    }
+    @Override
+    public String getUniversity() {
+        return "AITU";
+    }
+    @Override
+    public String getInfo() {
+        return  "Name: "+ name +" ,Age: " + age  + ", Position: " + position + ", Salary: " + salary;
     }
 }
